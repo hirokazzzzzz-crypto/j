@@ -1,5 +1,7 @@
 {
-  "_comment": "サーバーのリンクを変えたいときはこのファイルのurlだけ書き換えてpushする(HTMLは触らなくていい)。urlが空の間は自動転送せず、labelの文だけ表示する。labelは中継ページに表示される案内文。",
-  "url": "https://www.roblox.com/share?code=9d242a67685eea48bf8cdbda6466fa27&type=Server",
-  "label": "サーバーの準備中です。もうすぐつながります…パパが配信を始めたら、ここをもう一度開いてみてください。"
+  "_comment": "サーバーを増やしたいときはservers配列に{label,url}を追加してpushする(HTMLは触らなくていい)。servers配列が1個だけなら自動でそこに転送、2個以上ならボタンを並べて選ばせる、0個(urlが空のものだけ)ならfallback_labelの案内文を出す。",
+  "servers": [
+    { "label": "サーバー1", "url": "https://www.roblox.com/share?code=9d242a67685eea48bf8cdbda6466fa27&type=Server" }
+  ],
+  "fallback_label": "サーバーの準備中です。もうすぐつながります…パパが配信を始めたら、ここをもう一度開いてみてください。"
 }
