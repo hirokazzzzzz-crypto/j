@@ -25,7 +25,7 @@
     --red: #e8201f; --red-dk: #9c1313;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; height: 100%; }
+  html, body { margin: 0; padding: 0; }
   body {
     font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -34,14 +34,16 @@
     color: var(--ink);
     background: radial-gradient(circle at 22% 10%, #b9e7ff 0%, #7ec8ef 45%, #4fa8da 100%);
   }
-  /* RIVALSっぽい斜めの速度線+星を背景にうっすら */
+  /* RIVALSっぽい斜めの速度線+星を背景にうっすら(position:absoluteでページ全体(スクロール分も)に
+     伸ばす。fixedだと画面の高さぶんしか模様が付かず、ボタンが増えて画面より長くなった時に
+     下の方だけ模様無しの一段違う色に見えてしまっていた) */
   body::before {
-    content: ""; position: fixed; inset: -20%;
+    content: ""; position: absolute; inset: -20%;
     background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 14px, transparent 14px 54px);
     opacity: .45; pointer-events: none; z-index: 0;
   }
   .bgstar {
-    position: fixed; color: rgba(255,255,255,.55); pointer-events: none; z-index: 0;
+    position: absolute; color: rgba(255,255,255,.55); pointer-events: none; z-index: 0;
     font-size: 2.4rem; filter: drop-shadow(0 2px 0 rgba(0,0,0,.05));
   }
   .bgstar.s1 { top: 6%; left: 8%; font-size: 2rem; }
@@ -117,8 +119,9 @@
   .badge {
     position: relative; z-index: 1;
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(255,255,255,.92); color: var(--ink);
+    background: #fff; color: var(--ink);
     border: 3px solid var(--ink); border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
     padding: 6px 16px; font-size: .78rem; font-weight: bold;
     margin-bottom: 16px; white-space: nowrap;
   }
