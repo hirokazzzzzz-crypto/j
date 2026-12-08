@@ -40,6 +40,26 @@
     font-family: inherit;
   }
   #choices { display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center; }
+  /* 「次のライブ配信はこちら」専用バナー(通常のサーバーボタンとは別デザイン) */
+  a.ytbanner {
+    display: flex; align-items: center; gap: 14px; width: 100%; max-width: 20em; box-sizing: border-box;
+    padding: 12px 18px; border-radius: 18px; text-align: left; text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, #ff4d4d, #e01f1f);
+    box-shadow: 0 4px 0 #a21414, inset 0 0 0 2px rgba(255,255,255,.25);
+  }
+  .yt-icon {
+    flex: none; width: 46px; height: 32px; border-radius: 9px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 rgba(0,0,0,.15);
+  }
+  .yt-icon::after {
+    content: ""; width: 0; height: 0; margin-left: 3px;
+    border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid #ff0000;
+  }
+  .yt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .yt-text .tag { font-size: .72rem; opacity: .92; }
+  .yt-text .head { font-size: 1.08rem; font-weight: bold; line-height: 1.25; }
+  .yt-text .sub { font-size: .76rem; opacity: .92; }
   .spinner {
     width: 36px; height: 36px; margin: 0 0 16px;
     border: 5px solid rgba(255,255,255,.6); border-top-color: #fff; border-radius: 50%;
@@ -70,10 +90,39 @@
     fallbackEl.style.display = "inline-block";
   }
 
+  function makeYtBanner(s) {
+    var a = document.createElement("a");
+    a.className = "ytbanner";
+    a.href = s.url;
+    var icon = document.createElement("div");
+    icon.className = "yt-icon";
+    var text = document.createElement("div");
+    text.className = "yt-text";
+    var tag = document.createElement("div");
+    tag.className = "tag";
+    tag.textContent = s.tag || "";
+    var head = document.createElement("div");
+    head.className = "head";
+    head.textContent = s.label || "次のライブ配信はこちら";
+    var sub = document.createElement("div");
+    sub.className = "sub";
+    sub.textContent = s.sub || "";
+    text.appendChild(tag);
+    text.appendChild(head);
+    text.appendChild(sub);
+    a.appendChild(icon);
+    a.appendChild(text);
+    return a;
+  }
+
   function showChoices(servers) {
     spinnerEl.style.display = "none";
     msgEl.textContent = "入りたいサーバーを選んでね";
     servers.forEach(function (s, i) {
+      if (s.kind === "live") {
+        choicesEl.appendChild(makeYtBanner(s));
+        return;
+      }
       var b = document.createElement("button");
       b.className = "btn";
       b.textContent = s.label || ("サーバー" + (i + 1));
