@@ -1,7 +1,9 @@
-# famisen-join
+# j (旧 famisen-join)
 
 ファミ戦レンジャーズのRIVALSプライベートサーバーに、視聴者さんがスマホのホーム画面の
 アイコンからワンタップで入れるようにするための中継ページ。
+2026-12-08、リンクを短くするためリポジトリ名を`famisen-join`→`j`に変更
+(`https://hirokazzzzzz-crypto.github.io/famisen-join/`→`https://hirokazzzzzz-crypto.github.io/j/`)。
 
 ## 仕組み
 
@@ -21,8 +23,8 @@
 ```json
 {
   "servers": [
-    { "label": "サーバー1", "url": "https://www.roblox.com/share?code=...&type=Server" },
-    { "label": "サーバー2", "url": "https://www.roblox.com/share?code=...&type=Server" }
+    { "label": "プライベートサーバー1", "url": "https://www.roblox.com/share?code=...&type=Server" },
+    { "label": "プライベートサーバー2", "url": "https://www.roblox.com/share?code=...&type=Server" }
   ],
   "fallback_label": "(全サーバーのurlが空の時に表示する案内文)"
 }
@@ -30,10 +32,19 @@
 
 サーバーを1個だけに戻したい時は、配列の要素を1個にするだけでよい(自動転送に戻る)。
 
+`kind: "live"`を付けた要素は、通常の丸ボタンの代わりに赤いYouTube風バナーで表示される
+(`tag`=小さい上の文字、`label`=太字の見出し、`sub`=小さい下の文字、の3段)。
+「次のライブ配信はこちら」のような、サーバー以外へのリンクを目立たせたい時に使う。
+
+```json
+{ "label": "次のライブ配信はこちら", "url": "https://www.youtube.com/channel/UCroxqWJ1vsHJBZ-tH_2jC_Q/live",
+  "kind": "live", "tag": "プライベートサーバー2は準備中", "sub": "もうコメントできるよ！" }
+```
+
 ## 公開(GitHub Pages)
 
 Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` で有効化。
-公開URLは `https://hirokazzzzzz-crypto.github.io/famisen-join/` になる想定。
+公開URLは `https://hirokazzzzzz-crypto.github.io/j/`。
 
 ## 元ネタ
 
