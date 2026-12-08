@@ -1,6 +1,6 @@
 {
-  "name": "きょんぴぱぱチャンネル",
-  "short_name": "きょんぴぱぱ",
+  "name": "ファミ戦ライバル",
+  "short_name": "ファミ戦ライバル",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#7ec8ef",
