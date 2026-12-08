@@ -1,9 +1,9 @@
 {
   "_comment": "サーバーを増やしたいときはservers配列に{label,url}を追加してpushする(HTMLは触らなくていい)。servers配列が1個だけなら自動でそこに転送、2個以上ならボタンを並べて選ばせる、0個(urlが空のものだけ)ならfallback_labelの案内文を出す。kind:\"live\"にすると、通常の丸ボタンの代わりに赤いYouTube風バナー(tag/label/subの3行+再生マーク)で表示される。",
   "servers": [
-    { "label": "サーバー1", "url": "https://www.roblox.com/share?code=9d242a67685eea48bf8cdbda6466fa27&type=Server" },
+    { "label": "プライベートサーバー1", "url": "https://www.roblox.com/share?code=9d242a67685eea48bf8cdbda6466fa27&type=Server" },
     { "label": "次のライブ配信はこちら", "url": "https://www.youtube.com/channel/UCroxqWJ1vsHJBZ-tH_2jC_Q/live",
-      "kind": "live", "tag": "サーバー2は準備中", "sub": "もうコメントできるよ！" }
+      "kind": "live", "tag": "プライベートサーバー2は準備中", "sub": "もうコメントできるよ！" }
   ],
   "fallback_label": "サーバーの準備中です。もうすぐつながります…パパが配信を始めたら、ここをもう一度開いてみてください。"
 }
