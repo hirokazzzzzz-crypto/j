@@ -71,13 +71,21 @@
   a.btn:active, button.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
   a.btn .ic, button.btn .ic { font-size: 1.2rem; }
   .rv-icon { flex: none; height: 30px; width: auto; display: block; }
+  /* 準備中のサーバー(押せない・くすんだ色違い。サイズはプライベートサーバー1と揃える) */
+  .soon-wrap { width: 100%; max-width: 20em; display: flex; flex-direction: column; align-items: center; }
+  button.btn.soon {
+    background: linear-gradient(180deg, #c2cdd3, #96a3a9); color: #425058; cursor: default;
+  }
+  button.btn.soon:active { transform: none; box-shadow: 0 6px 0 var(--ink); }
+  button.btn.soon .rv-icon { opacity: .7; }
+  .soon-caption { margin-top: 6px; font-size: .78rem; color: var(--ink); opacity: .75; }
   #choices {
     position: relative; z-index: 1;
     display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center;
   }
   /* 「次のライブ配信はこちら」専用バナー(通常のサーバーボタンとは別デザイン) */
   a.ytbanner {
-    display: flex; align-items: center; gap: 14px; width: 100%; max-width: 20em; box-sizing: border-box;
+    display: flex; align-items: center; gap: 14px; width: 100%; max-width: 18.5em; box-sizing: border-box;
     padding: 12px 18px; border-radius: 18px; border: 4px solid var(--ink); text-align: left;
     text-decoration: none; color: #fff;
     background: linear-gradient(180deg, #ff5a4d, var(--red));
@@ -168,16 +176,18 @@
     icon.className = "yt-icon";
     var text = document.createElement("div");
     text.className = "yt-text";
-    var tag = document.createElement("div");
-    tag.className = "tag";
-    tag.textContent = s.tag || "";
     var head = document.createElement("div");
     head.className = "head";
     head.textContent = s.label || "次のライブ配信はこちら";
     var sub = document.createElement("div");
     sub.className = "sub";
     sub.textContent = s.sub || "";
-    text.appendChild(tag);
+    if (s.tag) {
+      var tag = document.createElement("div");
+      tag.className = "tag";
+      tag.textContent = s.tag;
+      text.appendChild(tag);
+    }
     text.appendChild(head);
     text.appendChild(sub);
     a.appendChild(icon);
@@ -185,12 +195,41 @@
     return a;
   }
 
-  function showChoices(servers) {
+  function makeSoon(s, i) {
+    var wrap = document.createElement("div");
+    wrap.className = "soon-wrap";
+    var b = document.createElement("button");
+    b.className = "btn soon";
+    b.disabled = true;
+    var ic = document.createElement("img");
+    ic.className = "rv-icon";
+    ic.src = "icons/rivals_icon.png";
+    ic.alt = "";
+    var lbl = document.createElement("span");
+    lbl.textContent = s.label || ("サーバー" + (i + 1));
+    b.appendChild(ic);
+    b.appendChild(lbl);
+    var cap = document.createElement("div");
+    cap.className = "soon-caption";
+    cap.textContent = s.note || "ただいま準備中";
+    wrap.appendChild(b);
+    wrap.appendChild(cap);
+    return wrap;
+  }
+
+  function showChoices(items) {
     spinnerEl.style.display = "none";
     msgEl.textContent = "入りたいサーバーを選んでね";
-    servers.forEach(function (s, i) {
-      if (s.kind === "live") {
+    items.forEach(function (s, i) {
+      if (s.kind === "live" && s.url) {
         choicesEl.appendChild(makeYtBanner(s));
+        return;
+      }
+      if (s.kind === "soon") {
+        choicesEl.appendChild(makeSoon(s, i));
+        return;
+      }
+      if (!s.url) {
         return;
       }
       var b = document.createElement("button");
@@ -212,14 +251,13 @@
   fetch("server.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      var servers = (data && Array.isArray(data.servers) ? data.servers : []).filter(function (s) {
-        return s && s.url;
-      });
-      if (servers.length === 1) {
+      var raw = (data && Array.isArray(data.servers)) ? data.servers : [];
+      var real = raw.filter(function (s) { return s && s.url; });
+      if (real.length === 1 && raw.length === 1) {
         msgEl.textContent = "もうすぐつながります…";
-        location.replace(servers[0].url);
-      } else if (servers.length > 1) {
-        showChoices(servers);
+        location.replace(real[0].url);
+      } else if (raw.length > 0) {
+        showChoices(raw);
       } else {
         showFallback((data && data.fallback_label) || "今は準備中です。もうしばらくお待ちください。");
       }
