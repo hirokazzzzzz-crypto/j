@@ -18,39 +18,75 @@
 <meta name="theme-color" content="#7ec8ef">
 
 <style>
-  :root { color-scheme: light; }
-  html, body {
-    margin: 0; padding: 0; height: 100%;
-    background: #7ec8ef;
-    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  :root {
+    color-scheme: light;
+    --ink: #143a52;        /* overlay.htmlの--inkに寄せた濃い縁取り色 */
+    --orange: #ff6a3d; --orange-dk: #c94e26;
+    --red: #e8201f; --red-dk: #9c1313;
   }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
   body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 100dvh; box-sizing: border-box; padding: 24px; text-align: center;
+    min-height: 100dvh; padding: 28px 20px; text-align: center;
+    position: relative; overflow-x: hidden;
+    color: var(--ink);
+    background: radial-gradient(circle at 22% 10%, #b9e7ff 0%, #7ec8ef 45%, #4fa8da 100%);
   }
-  img.logo { width: min(70vw, 280px); height: auto; margin-bottom: 20px; }
+  /* RIVALSっぽい斜めの速度線+星を背景にうっすら */
+  body::before {
+    content: ""; position: fixed; inset: -20%;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 14px, transparent 14px 54px);
+    opacity: .45; pointer-events: none; z-index: 0;
+  }
+  .bgstar {
+    position: fixed; color: rgba(255,255,255,.55); pointer-events: none; z-index: 0;
+    font-size: 2.4rem; filter: drop-shadow(0 2px 0 rgba(0,0,0,.05));
+  }
+  .bgstar.s1 { top: 6%; left: 8%; font-size: 2rem; }
+  .bgstar.s2 { top: 14%; right: 10%; font-size: 1.4rem; }
+  .bgstar.s3 { bottom: 10%; left: 12%; font-size: 1.6rem; }
+  .bgstar.s4 { bottom: 20%; right: 8%; font-size: 2.2rem; }
+  img.logo {
+    position: relative; z-index: 1;
+    width: min(78vw, 320px); height: auto; margin-bottom: 18px;
+    filter: drop-shadow(0 8px 10px rgba(10,40,60,.25));
+  }
   p.msg {
-    color: #1a3a4a; font-size: 1.05rem; line-height: 1.7; max-width: 26em; margin: 0 0 20px;
+    position: relative; z-index: 1;
+    color: var(--ink); font-weight: bold; font-size: 1.08rem; line-height: 1.7; max-width: 26em; margin: 0 0 20px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.6);
   }
   a.btn, button.btn {
-    display: inline-block; width: 100%; max-width: 20em; box-sizing: border-box;
-    padding: 14px 28px; border-radius: 999px; border: none;
-    background: #ff6a3d; color: #fff; font-weight: bold; font-size: 1.05rem;
-    text-decoration: none; box-shadow: 0 4px 0 #c94e26; cursor: pointer;
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; max-width: 20em;
+    padding: 15px 28px; border-radius: 999px; border: 4px solid var(--ink);
+    background: linear-gradient(180deg, #ff8a5c, var(--orange));
+    color: #fff; font-weight: bold; font-size: 1.08rem;
+    text-decoration: none; box-shadow: 0 6px 0 var(--ink); cursor: pointer;
     font-family: inherit;
   }
-  #choices { display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center; }
+  a.btn:active, button.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+  a.btn .ic, button.btn .ic { font-size: 1.2rem; }
+  #choices {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center;
+  }
   /* 「次のライブ配信はこちら」専用バナー(通常のサーバーボタンとは別デザイン) */
   a.ytbanner {
     display: flex; align-items: center; gap: 14px; width: 100%; max-width: 20em; box-sizing: border-box;
-    padding: 12px 18px; border-radius: 18px; text-align: left; text-decoration: none; color: #fff;
-    background: linear-gradient(180deg, #ff4d4d, #e01f1f);
-    box-shadow: 0 4px 0 #a21414, inset 0 0 0 2px rgba(255,255,255,.25);
+    padding: 12px 18px; border-radius: 18px; border: 4px solid var(--ink); text-align: left;
+    text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, #ff5a4d, var(--red));
+    box-shadow: 0 6px 0 var(--ink);
   }
+  a.ytbanner:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
   .yt-icon {
     flex: none; width: 46px; height: 32px; border-radius: 9px; background: #fff;
+    border: 2px solid var(--ink);
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 0 rgba(0,0,0,.15);
   }
   .yt-icon::after {
     content: ""; width: 0; height: 0; margin-left: 3px;
@@ -61,6 +97,7 @@
   .yt-text .head { font-size: 1.08rem; font-weight: bold; line-height: 1.25; }
   .yt-text .sub { font-size: .76rem; opacity: .92; }
   .spinner {
+    position: relative; z-index: 1;
     width: 36px; height: 36px; margin: 0 0 16px;
     border: 5px solid rgba(255,255,255,.6); border-top-color: #fff; border-radius: 50%;
     animation: spin 0.9s linear infinite;
@@ -69,12 +106,14 @@
 </style>
 </head>
 <body>
-  <img class="logo" src="icons/icon-512.png" alt="ファミ戦レンジャーズ">
+  <span class="bgstar s1">★</span><span class="bgstar s2">★</span>
+  <span class="bgstar s3">★</span><span class="bgstar s4">★</span>
+  <img class="logo" src="icons/logo_transparent.png" alt="ファミ戦レンジャーズ">
   <div id="spinner" class="spinner"></div>
   <p class="msg" id="msg">つなげています…</p>
   <div id="choices" style="display:none"></div>
   <a class="btn" id="fallback" href="https://www.youtube.com/channel/UCroxqWJ1vsHJBZ-tH_2jC_Q/live" style="display:none">
-    今の配信を見る
+    <span class="ic">▶️</span>今の配信を見る
   </a>
 
 <script>
@@ -125,7 +164,13 @@
       }
       var b = document.createElement("button");
       b.className = "btn";
-      b.textContent = s.label || ("サーバー" + (i + 1));
+      var ic = document.createElement("span");
+      ic.className = "ic";
+      ic.textContent = "🎮";
+      var lbl = document.createElement("span");
+      lbl.textContent = s.label || ("サーバー" + (i + 1));
+      b.appendChild(ic);
+      b.appendChild(lbl);
       b.addEventListener("click", function () { location.href = s.url; });
       choicesEl.appendChild(b);
     });
