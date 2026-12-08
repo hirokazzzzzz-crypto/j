@@ -29,7 +29,8 @@
   body {
     font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 100dvh; padding: 28px 20px; text-align: center;
+    min-height: 100dvh; text-align: center;
+    padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
     position: relative; overflow-x: hidden;
     color: var(--ink);
     background: radial-gradient(circle at 22% 10%, #b9e7ff 0%, #7ec8ef 45%, #4fa8da 100%);
