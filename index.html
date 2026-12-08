@@ -72,13 +72,14 @@
   a.btn .ic, button.btn .ic { font-size: 1.2rem; }
   .rv-icon { flex: none; height: 30px; width: auto; display: block; }
   /* 準備中のサーバー(押せない・くすんだ色違い。サイズはプライベートサーバー1と揃える) */
-  .soon-wrap { width: 100%; max-width: 20em; display: flex; flex-direction: column; align-items: center; }
   button.btn.soon {
     background: linear-gradient(180deg, #c2cdd3, #96a3a9); color: #425058; cursor: default;
   }
   button.btn.soon:active { transform: none; box-shadow: 0 6px 0 var(--ink); }
   button.btn.soon .rv-icon { opacity: .7; }
-  .soon-caption { margin-top: 6px; font-size: .78rem; color: var(--ink); opacity: .75; }
+  .soon-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+  .soon-text .soon-label { font-size: 1.08rem; }
+  .soon-text .soon-sub { font-size: .7rem; font-weight: normal; opacity: .85; }
   #choices {
     position: relative; z-index: 1;
     display: flex; flex-direction: column; gap: 14px; width: 100%; align-items: center;
@@ -103,7 +104,7 @@
   }
   .yt-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .yt-text .tag { font-size: .72rem; opacity: .92; }
-  .yt-text .head { font-size: 1.08rem; font-weight: bold; line-height: 1.25; }
+  .yt-text .head { font-size: .96rem; font-weight: bold; line-height: 1.25; white-space: nowrap; }
   .yt-text .sub { font-size: .76rem; opacity: .92; }
   .spinner {
     position: relative; z-index: 1;
@@ -196,8 +197,6 @@
   }
 
   function makeSoon(s, i) {
-    var wrap = document.createElement("div");
-    wrap.className = "soon-wrap";
     var b = document.createElement("button");
     b.className = "btn soon";
     b.disabled = true;
@@ -205,16 +204,19 @@
     ic.className = "rv-icon";
     ic.src = "icons/rivals_icon.png";
     ic.alt = "";
+    var text = document.createElement("span");
+    text.className = "soon-text";
     var lbl = document.createElement("span");
+    lbl.className = "soon-label";
     lbl.textContent = s.label || ("サーバー" + (i + 1));
+    var sub = document.createElement("span");
+    sub.className = "soon-sub";
+    sub.textContent = s.note || "ただいま準備中";
+    text.appendChild(lbl);
+    text.appendChild(sub);
     b.appendChild(ic);
-    b.appendChild(lbl);
-    var cap = document.createElement("div");
-    cap.className = "soon-caption";
-    cap.textContent = s.note || "ただいま準備中";
-    wrap.appendChild(b);
-    wrap.appendChild(cap);
-    return wrap;
+    b.appendChild(text);
+    return b;
   }
 
   function showChoices(items) {
