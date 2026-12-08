@@ -25,13 +25,13 @@
     --red: #e8201f; --red-dk: #9c1313;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
   body {
     font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 100dvh; text-align: center;
     padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
-    position: relative; overflow-x: hidden;
+    position: relative;
     color: var(--ink);
     background: radial-gradient(circle at 22% 10%, #b9e7ff 0%, #7ec8ef 45%, #4fa8da 100%);
   }
@@ -39,7 +39,7 @@
      伸ばす。fixedだと画面の高さぶんしか模様が付かず、ボタンが増えて画面より長くなった時に
      下の方だけ模様無しの一段違う色に見えてしまっていた) */
   body::before {
-    content: ""; position: absolute; inset: -20%;
+    content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; right: 0;
     background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 14px, transparent 14px 54px);
     opacity: .45; pointer-events: none; z-index: 0;
   }
