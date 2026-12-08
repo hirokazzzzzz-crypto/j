@@ -104,11 +104,31 @@
     animation: spin 0.9s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
+  /* 限定ページバッジ(上) */
+  .badge {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.92); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 999px;
+    padding: 6px 16px; font-size: .78rem; font-weight: bold;
+    margin-bottom: 16px; white-space: nowrap;
+  }
+  /* 注意事項(下) */
+  .notice {
+    position: relative; z-index: 1;
+    margin-top: 26px; width: 100%; max-width: 22em; box-sizing: border-box;
+    background: rgba(255,255,255,.6); border: 2px solid rgba(20,58,82,.35);
+    border-radius: 16px; padding: 14px 18px; text-align: left;
+    font-size: .76rem; line-height: 1.65; color: var(--ink);
+  }
+  .notice b { display: block; margin-bottom: 6px; font-size: .84rem; }
+  .notice ul { margin: 0; padding-left: 1.1em; }
 </style>
 </head>
 <body>
   <span class="bgstar s1">★</span><span class="bgstar s2">★</span>
   <span class="bgstar s3">★</span><span class="bgstar s4">★</span>
+  <div class="badge">🔒 パパの友達 限定ページ</div>
   <img class="logo" src="icons/logo_transparent.png" alt="ファミ戦レンジャーズ">
   <div id="spinner" class="spinner"></div>
   <p class="msg" id="msg">つなげています…</p>
@@ -116,6 +136,16 @@
   <a class="btn" id="fallback" href="https://www.youtube.com/channel/UCroxqWJ1vsHJBZ-tH_2jC_Q/live" style="display:none">
     <span class="ic">▶️</span>今の配信を見る
   </a>
+
+  <div class="notice">
+    <b>⚠️ みんなで楽しく遊ぶためのお願い</b>
+    <ul>
+      <li>このページのリンクは、他の人に教えないでね</li>
+      <li>チートや不正なプレイをした人は、通報・ブロックされます</li>
+      <li>みんなが楽しく遊べるように、ルールを守って遊んでね</li>
+      <li>困ったことがあったら、コメントかDMでパパに連絡してね</li>
+    </ul>
+  </div>
 
 <script>
 (function () {
